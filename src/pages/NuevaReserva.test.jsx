@@ -51,10 +51,13 @@ describe("Crear reserva", () => {
     expect(await screen.findByText("Ruta actual: /reservas/booking-1")).toBeInTheDocument();
     const payload = mocks.axiosPost.mock.calls[0][1];
     expect(mocks.axiosPost).toHaveBeenCalledWith("/bookings", {
-      barberId: "barber-1",
-      serviceId: "service-1",
-      date: expect.any(String),
-    });
-    expect(new Date(payload.date).toISOString()).toBe(payload.date);
+  barberId: "barber-1",
+  serviceId: "service-1",
+  date: "2030-01-02",
+  startTime: "10:30",
+});
+
+expect(payload.date).toBe("2030-01-02");
+expect(payload.startTime).toBe("10:30");
   });
 });

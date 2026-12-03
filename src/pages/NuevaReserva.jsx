@@ -26,24 +26,37 @@ export default function NuevaReserva() {
     setForm({ ...form, [event.target.name]: event.target.value });
   };
 
-  const handleSubmit = async (event) => {
-    event.preventDefault();
-    setError("");
-    setEnviando(true);
+  
+const handleSubmit = async (event) => {
+  event.preventDefault();
+  setError("");
+  setEnviando(true);
 
-    try {
-      const response = await axiosClient.post("/bookings", {
-        barberId: form.barberId,
-        serviceId: form.serviceId,
-        date: new Date(form.date).toISOString(),
-      });
-      const reserva = response.data?.booking ?? response.data?.reservation ?? response.data?.data ?? response.data;
-      navigate(`/reservas/${reserva._id ?? reserva.id}`, { replace: true });
-    } catch (err) {
-      setError(err.userMessage ?? "No se pudo crear la reserva");
-      setEnviando(false);
-    }
-  };
+  try {
+    const [date, startTime] = form.date.split("T");
+
+    const response = await axiosClient.post("/bookings", {
+      barberId: form.barberId,
+      serviceId: form.serviceId,
+      date,
+      startTime,
+    });
+
+    const reserva =
+      response.data?.booking ??
+      response.data?.reservation ??
+      response.data?.data ??
+      response.data;
+
+    navigate(`/reservas/${reserva._id ?? reserva.id}`, {
+      replace: true,
+    });
+  } catch (err) {
+    setError(err.userMessage ?? "No se pudo crear la reserva");
+    setEnviando(false);
+  }
+};
+
 
   return (
     <section className="formulario">

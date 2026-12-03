@@ -150,7 +150,7 @@ export default function Admin() {
       if (barberoEditando) {
         await axiosClient.put(`/barbers/${barberoEditando}`, payload);
       } else {
-        await axiosClient.post("/barbers", payload);
+        await axiosClient.post("/barbers/admin", payload);
       }
       cancelarEdicionBarbero();
       try {
